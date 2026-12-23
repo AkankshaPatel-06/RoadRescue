@@ -1,25 +1,35 @@
+
 from fastapi import FastAPI
 
 from app.routes.auth import router as auth_router
+from app.routes.customer import router as customer_router
+from app.routes.mechanic import router as mechanic_router
+
 
 app = FastAPI(
-    title="RoadRscue API",
-    description="RoadSide Assistance Application",
+    title="RoadRescue API",
+    description="Roadside Assistance Application",
     version="1.0.0"
 )
 
+
 @app.get("/")
 def home():
-    return{
+    return {
         "message": "Welcome to RoadRescue!",
-        "status": "Running"
+        "status": "running"
     }
+
 
 @app.get("/health")
 def health_check():
     return {
         "status": "healthy",
-        "aplication": "RoadRescue"
+        "application": "RoadRescue"
     }
 
+
+# Register all API routers
 app.include_router(auth_router)
+app.include_router(customer_router)
+app.include_router(mechanic_router)

@@ -3,9 +3,28 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class CustomerCreate(BaseModel):
-    address: str | None = None
-    latitude: float | None = Field(default=None, ge=-90, le=90)
-    longitude: float | None = Field(default=None, ge=-180, le=180)
+    address: str | None = Field(
+        default=None,
+        max_length=255
+    )
+
+    latitude: float | None = Field(
+        default=None,
+        ge=-90,
+        le=90
+    )
+
+    longitude: float | None = Field(
+        default=None,
+        ge=-180,
+        le=180
+    )
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class CustomerUpdate(CustomerCreate):
+    pass
 
 
 class CustomerResponse(BaseModel):
@@ -16,3 +35,4 @@ class CustomerResponse(BaseModel):
     longitude: float | None
 
     model_config = ConfigDict(from_attributes=True)
+

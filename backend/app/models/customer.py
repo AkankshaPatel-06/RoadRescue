@@ -1,6 +1,7 @@
 
-from sqlalchemy import Column, Integer, String, Float, ForeignKey
-from sqlalchemy.orm import relationship
+
+from sqlalchemy import Integer, String, Float, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -8,23 +9,42 @@ from app.database import Base
 class Customer(Base):
     __tablename__ = "customers"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
-    user_id = Column(
+    user_id: Mapped[int] = mapped_column(
         Integer,
         ForeignKey("users.id"),
         unique=True,
         nullable=False
     )
 
-    address = Column(String(255), nullable=True)
-    latitude = Column(Float, nullable=True)
-    longitude = Column(Float, nullable=True)
+    address: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
 
-    user = relationship("User", back_populates="customer_profile")
+    latitude: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True
+    )
+
+    longitude: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True
+    )
+
+    user = relationship(
+        "User",
+        back_populates="customer_profile"
+    )
 
     vehicles = relationship(
         "Vehicle",
         back_populates="customer",
         cascade="all, delete-orphan"
     )
+

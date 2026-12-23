@@ -2,10 +2,7 @@ from app.dependencies import get_current_user
 from app.schemas.user import UserLogin
 from app.schemas.token import Token
 
-from app.services.security import (
-    verify_password,
-    create_access_token
-)
+from app.services.security import  verify_password,create_access_token
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import func

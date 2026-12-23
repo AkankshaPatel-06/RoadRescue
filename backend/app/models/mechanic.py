@@ -1,6 +1,6 @@
 
-from sqlalchemy import Column, Integer, String, Float, Boolean, ForeignKey
-from sqlalchemy.orm import relationship
+from sqlalchemy import Integer, String, Float, Boolean, ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
 
@@ -8,25 +8,55 @@ from app.database import Base
 class Mechanic(Base):
     __tablename__ = "mechanics"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
-    user_id = Column(
+    user_id: Mapped[int] = mapped_column(
         Integer,
         ForeignKey("users.id"),
         unique=True,
         nullable=False
     )
 
-    workshop_name = Column(String(150), nullable=True)
-    experience_years = Column(Integer, default=0)
-    address = Column(String(255), nullable=True)
+    workshop_name: Mapped[str | None] = mapped_column(
+        String(150),
+        nullable=True
+    )
 
-    latitude = Column(Float, nullable=True)
-    longitude = Column(Float, nullable=True)
+    experience_years: Mapped[int | None] = mapped_column(
+        Integer,
+        default=0,
+        nullable=True
+    )
 
-    is_available = Column(Boolean, default=True)
+    address: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True
+    )
 
-    user = relationship("User", back_populates="mechanic_profile")
+    latitude: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True
+    )
+
+    longitude: Mapped[float | None] = mapped_column(
+        Float,
+        nullable=True
+    )
+
+    is_available: Mapped[bool | None] = mapped_column(
+        Boolean,
+        default=True,
+        nullable=True
+    )
+
+    user = relationship(
+        "User",
+        back_populates="mechanic_profile"
+    )
 
     services = relationship(
         "Service",
