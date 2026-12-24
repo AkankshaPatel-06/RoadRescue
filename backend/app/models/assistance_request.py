@@ -1,17 +1,17 @@
 
+from datetime import datetime
+import enum
+
 from sqlalchemy import (
-    Column,
     Integer,
-    String,
     Float,
     ForeignKey,
     DateTime,
     Text,
     Enum
 )
-from sqlalchemy.orm import relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
-import enum
 
 from app.database import Base
 
@@ -28,38 +28,52 @@ class RequestStatus(str, enum.Enum):
 class AssistanceRequest(Base):
     __tablename__ = "assistance_requests"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
-    customer_id = Column(
+    customer_id: Mapped[int] = mapped_column(
         Integer,
         ForeignKey("customers.id"),
         nullable=False
     )
 
-    vehicle_id = Column(
+    vehicle_id: Mapped[int] = mapped_column(
         Integer,
         ForeignKey("vehicles.id"),
         nullable=False
     )
 
-    mechanic_id = Column(
+    mechanic_id: Mapped[int | None] = mapped_column(
         Integer,
         ForeignKey("mechanics.id"),
         nullable=True
     )
 
-    problem_description = Column(Text, nullable=False)
+    problem_description: Mapped[str] = mapped_column(
+        Text,
+        nullable=False
+    )
 
-    latitude = Column(Float, nullable=False)
-    longitude = Column(Float, nullable=False)
+    latitude: Mapped[float] = mapped_column(
+        Float,
+        nullable=False
+    )
 
-    status = Column(
+    longitude: Mapped[float] = mapped_column(
+        Float,
+        nullable=False
+    )
+
+    status: Mapped[RequestStatus] = mapped_column(
         Enum(RequestStatus, name="request_status"),
         default=RequestStatus.PENDING,
         nullable=False
     )
 
-    created_at = Column(
+    created_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now()
     )

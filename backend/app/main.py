@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from app.routes.auth import router as auth_router
 from app.routes.customer import router as customer_router
 from app.routes.mechanic import router as mechanic_router
-
+from app.routes.vehicle import router as vehicle_router
 
 app = FastAPI(
     title="RoadRescue API",
@@ -33,3 +33,4 @@ def health_check():
 app.include_router(auth_router)
 app.include_router(customer_router)
 app.include_router(mechanic_router)
+app.include_router(vehicle_router)
