@@ -1,4 +1,5 @@
 
+from app.routes.service import router as service_router
 from fastapi import FastAPI
 
 from app.routes.auth import router as auth_router
@@ -34,3 +35,4 @@ app.include_router(auth_router)
 app.include_router(customer_router)
 app.include_router(mechanic_router)
 app.include_router(vehicle_router)
+app.include_router(service_router)

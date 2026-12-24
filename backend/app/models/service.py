@@ -1,7 +1,13 @@
 
 from decimal import Decimal
 
-from sqlalchemy import Integer, String, Text, ForeignKey, Numeric
+from sqlalchemy import (
+    Integer,
+    String,
+    Text,
+    ForeignKey,
+    Numeric
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -37,4 +43,7 @@ class Service(Base):
         nullable=True
     )
 
-    mechanic = relationship("Mechanic", back_populates="services")
+    mechanic = relationship(
+        "Mechanic",
+        back_populates="services"
+    )
